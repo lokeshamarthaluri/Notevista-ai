@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoteVista AI - Transform Your Work</title>
+    <meta name="description"
+        content="NoteVista AI - Ingest PDFs, Docs, and web links. Generate Slide Decks, Mind Maps, and Reports from a single intelligent workspace.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <!-- Gradient Background Elements -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar glass-panel">
+        <div class="logo">
+            <i data-lucide="sparkles" class="logo-icon"></i>
+            <span>NoteVista AI</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how-it-works">How it Works</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="/app" class="btn-text">Sign In</a>
+            <a href="/app" class="btn-primary">Get Started</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero blur-in">
+        <h1 class="hero-title">Your thoughts,<br>amplified by AI.</h1>
+        <p class="hero-subtitle">Ingest PDFs, Docs, and web links instantly. Generate high-value outputs like Slide
+            Decks, Mind Maps, and Reports from a single, intelligent workspace.</p>
+        <div class="hero-actions">
+            <a href="/app" class="btn-primary btn-large">Start for free</a>
+            <a href="#" class="btn-secondary btn-large">
+                <i data-lucide="play-circle"></i> Watch the film
+            </a>
+        </div>
+
+        <div class="hero-image-container glass-panel">
+            <div class="hero-image-wrapper">
+                <img src="/static/assets/phone_mockup.png" alt="NoteVista AI Mobile Interface" class="hero-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- Outputs Section -->
+    <section class="outputs-section" id="features">
+        <div class="section-header fade-up">
+            <h2>Three high-value outputs.</h2>
+            <p>Instantly generated from your sources.</p>
+        </div>
+
+        <div class="cards-grid">
+            <div class="glass-card fade-up" style="animation-delay: 0.1s;">
+                <div class="card-icon"><i data-lucide="monitor-play"></i></div>
+                <h3>Slide Decks</h3>
+                <p>Turn raw notes into presentation-ready slides instantly. Exportable to PPTX and fully editable within
+                    the Studio panel.</p>
+                <a href="#" class="card-link">Learn more <i data-lucide="arrow-right"></i></a>
+            </div>
+            <div class="glass-card fade-up" style="animation-delay: 0.2s;">
+                <div class="card-icon"><i data-lucide="network"></i></div>
+                <h3>Mind Maps</h3>
+                <p>Visualize connections between ideas. Interactive, exportable, and perfect for brainstorming complex
+                    topics visually.</p>
+                <a href="#" class="card-link">Learn more <i data-lucide="arrow-right"></i></a>
+            </div>
+            <div class="glass-card fade-up" style="animation-delay: 0.3s;">
+                <div class="card-icon"><i data-lucide="file-text"></i></div>
+                <h3>Reports & Docs</h3>
+                <p>Generate professional, multi-section documents from your scattered sources. Structured, coherent, and
+                    ready to share.</p>
+                <a href="#" class="card-link">Learn more <i data-lucide="arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Studio Panel Section -->
+    <section class="studio-section fade-up" id="how-it-works">
+        <div class="studio-image-container glass-panel">
+            <img src="/static/assets/laptop_chart.png" alt="NoteVista Studio Panel on Laptop" class="studio-image">
+        </div>
+        <div class="studio-content glass-card">
+            <span class="overline">THE STUDIO PANEL</span>
+            <h2>One workspace.<br>Infinite possibilities.</h2>
+            <p>NoteVista AI doesn't just read your documents; it understands them. By bringing together PDFs, Google
+                Docs, websites, and YouTube links into a single context window, our AI can synthesize information across
+                entirely different formats.</p>
+            <ul class="feature-list">
+                <li><i data-lucide="check-circle-2" class="check-icon"></i> Universal ingestion engine for any text or
+                    media source.</li>
+                <li><i data-lucide="check-circle-2" class="check-icon"></i> Real-time synthesis and cross-referencing.
+                </li>
+                <li><i data-lucide="check-circle-2" class="check-icon"></i> Secure, private, and tailored to your
+                    specific context.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="cta-section fade-up glass-panel">
+        <h2>Ready to amplify your productivity?</h2>
+        <p>Join early access and experience the next generation of knowledge work.</p>
+        <div class="cta-actions">
+            <a href="/app" class="btn-primary btn-large">Get Started Free</a>
+            <a href="#" class="btn-secondary btn-large">View Pricing</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-left">
+            <i data-lucide="sparkles" class="logo-icon-small"></i> NoteVista AI
+        </div>
+        <div class="footer-center">
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Contact</a>
+        </div>
+        <div class="footer-right">
+            &copy; 2026 Team Toran. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.fade-up').forEach((el) => observer.observe(el));
+    </script>
+</body>
+
+</html>
