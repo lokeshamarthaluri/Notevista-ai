@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoteVista AI - Workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="app.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="app-header">
+        <a href="index.html" class="logo" style="text-decoration:none;color:inherit;">
+            <i data-lucide="sparkles" class="logo-icon"></i>
+            <span>NoteVista AI</span>
+        </a>
+        <div class="header-actions">
+            <span id="source-count" style="font-size:0.8rem;color:#6B7280;"></span>
+            <button class="btn btn-primary btn-sm" onclick="location.href='index.html'">
+                <i data-lucide="home" class="icon-sm"></i> Home
+            </button>
+            <div class="user-avatar">
+                <i data-lucide="user"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace Container -->
+    <div class="workspace-container">
+
+        <!-- Left Sidebar: Sources -->
+        <aside class="sidebar-left">
+            <h3 class="section-title">SOURCES</h3>
+            <div class="sources-list" id="sources-list">
+                <div class="empty-state" id="empty-sources">
+                    <p style="color:#9CA3AF;font-size:0.85rem;text-align:center;padding:20px 0;">
+                        No sources yet.<br>Add PDFs, URLs, or text to get started.
+                    </p>
+                </div>
+            </div>
+            <button class="add-source-btn" id="add-source-btn" onclick="openAddSourceModal()">
+                <i data-lucide="plus" class="icon-sm"></i> Add Source
+            </button>
+        </aside>
+
+        <!-- Center: Editor + Chat -->
+        <main class="editor-area">
+            <!-- Tab bar for Editor / Chat -->
+            <div class="editor-tabs">
+                <button class="editor-tab active" id="tab-editor-btn" onclick="switchEditorTab('editor')">
+                    <i data-lucide="file-text" style="width:14px;height:14px;"></i> Editor
+                </button>
+                <button class="editor-tab" id="tab-chat-btn" onclick="switchEditorTab('chat')">
+                    <i data-lucide="message-circle" style="width:14px;height:14px;"></i> Chat with Sources
+                </button>
+            </div>
+
+            <!-- Editor Panel -->
+            <div class="editor-panel active" id="panel-editor">
+                <div class="editor-card" id="editor-card">
+                    <h1 class="editor-title" id="editor-title">Welcome to NoteVista AI</h1>
+                    <div class="editor-content" id="editor-content">
+                        <p>Start by adding sources from the left panel. Upload PDFs, paste URLs, add YouTube links, or
+                            type text directly.</p>
+                        <p>Once you have sources, use the <strong>Studio Panel</strong> on the right to generate
+                            presentations, mind maps, and reports powered by AI.</p>
+                    </div>
+                    <div class="editor-placeholder" id="editor-placeholder">
+                        Add sources and use the Studio Panel to generate content...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Panel -->
+            <div class="editor-panel" id="panel-chat">
+                <div class="chat-container">
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="chat-welcome">
+                            <div class="chat-welcome-icon">💬</div>
+                            <h3>Chat with your Sources</h3>
+                            <p>Ask questions about your uploaded documents, links, and notes. The AI will answer based
+                                on your source material.</p>
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <div class="chat-input-wrapper">
+                            <textarea id="chat-input" class="chat-input"
+                                placeholder="Ask something about your sources..." rows="1"
+                                onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault();sendChat();}"></textarea>
+                            <button class="chat-send-btn" onclick="sendChat()" id="chat-send-btn">
+                                <i data-lucide="send" style="width:18px;height:18px;"></i>
+                            </button>
+                        </div>
+                        <button class="chat-clear-btn" onclick="clearChat()">
+                            <i data-lucide="trash-2" style="width:12px;height:12px;"></i> Clear chat
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Sidebar: Studio Panel -->
+        <aside class="sidebar-right">
+            <div class="studio-header">
+                <h2 class="studio-title">
+                    <i data-lucide="sparkles" class="icon-sm"></i> Studio Panel
+                </h2>
+                <p class="studio-subtitle">Transform workspace content into assets.</p>
+            </div>
+
+            <div class="action-buttons">
+                <button class="action-btn" id="btn-slides" onclick="generateSlides()">
+                    <div class="action-icon"><i data-lucide="monitor-play"></i></div>
+                    <div class="action-text">
+                        <strong>Generate Slide Deck</strong>
+                        <span>Create a presentation (PPTX)</span>
+                    </div>
+                </button>
+
+                <button class="action-btn" id="btn-mindmap" onclick="generateMindMap()">
+                    <div class="action-icon"><i data-lucide="network"></i></div>
+                    <div class="action-text">
+                        <strong>Create Mind Map</strong>
+                        <span>Visualize core concepts</span>
+                    </div>
+                </button>
+
+                <button class="action-btn" id="btn-report" onclick="generateReport()">
+                    <div class="action-icon"><i data-lucide="file-text"></i></div>
+                    <div class="action-text">
+                        <strong>Draft Report</strong>
+                        <span>Format as executive summary</span>
+                    </div>
+                </button>
+            </div>
+
+            <div class="suggestions-section">
+                <h3 class="section-title">TIPS</h3>
+                <div class="suggestion-card">
+                    💡 Add multiple sources for richer, cross-referenced outputs.
+                </div>
+                <div class="suggestion-card">
+                    📄 Slide decks export as PPTX files you can edit in PowerPoint or Google Slides.
+                </div>
+                <div class="suggestion-card">
+                    💬 Use "Chat with Sources" to ask questions about your documents.
+                </div>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- ======================== ADD SOURCE MODAL ======================== -->
+    <div class="modal-overlay" id="modal-add-source" style="display:none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2><i data-lucide="plus-circle" style="width:20px;height:20px;"></i> Add Source</h2>
+                <button class="modal-close" onclick="closeModal('modal-add-source')">&times;</button>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="modal-tabs">
+                <button class="modal-tab active" onclick="switchTab('tab-pdf', this)">
+                    <i data-lucide="file-text" style="width:14px;height:14px;"></i> PDF
+                </button>
+                <button class="modal-tab" onclick="switchTab('tab-url', this)">
+                    <i data-lucide="globe" style="width:14px;height:14px;"></i> Website
+                </button>
+                <button class="modal-tab" onclick="switchTab('tab-youtube', this)">
+                    <i data-lucide="youtube" style="width:14px;height:14px;"></i> YouTube
+                </button>
+                <button class="modal-tab" onclick="switchTab('tab-text', this)">
+                    <i data-lucide="type" style="width:14px;height:14px;"></i> Text
+                </button>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="tab-content active" id="tab-pdf">
+                <label class="input-label">Upload PDF File</label>
+                <div class="file-drop-zone" id="file-drop-zone">
+                    <i data-lucide="upload-cloud" style="width:40px;height:40px;color:#9CA3AF;"></i>
+                    <p>Drag & drop a PDF here, or click to browse</p>
+                    <input type="file" id="pdf-input" accept=".pdf" style="display:none;"
+                        onchange="handleFileSelect(this)">
+                </div>
+                <p class="file-name" id="selected-file-name"></p>
+                <button class="modal-submit-btn" onclick="submitSource('pdf')">
+                    <i data-lucide="upload" style="width:14px;height:14px;"></i> Upload PDF
+                </button>
+            </div>
+
+            <div class="tab-content" id="tab-url">
+                <label class="input-label">Website URL</label>
+                <input type="url" class="modal-input" id="url-input" placeholder="https://example.com/article">
+                <button class="modal-submit-btn" onclick="submitSource('url')">
+                    <i data-lucide="globe" style="width:14px;height:14px;"></i> Scrape Website
+                </button>
+            </div>
+
+            <div class="tab-content" id="tab-youtube">
+                <label class="input-label">YouTube Video URL</label>
+                <input type="url" class="modal-input" id="youtube-input"
+                    placeholder="https://www.youtube.com/watch?v=...">
+                <p style="font-size:0.75rem;color:#9CA3AF;margin-top:6px;">The video must have captions/subtitles
+                    available.</p>
+                <button class="modal-submit-btn" onclick="submitSource('youtube')">
+                    <i data-lucide="youtube" style="width:14px;height:14px;"></i> Extract Transcript
+                </button>
+            </div>
+
+            <div class="tab-content" id="tab-text">
+                <label class="input-label">Paste or type your text</label>
+                <textarea class="modal-textarea" id="text-input"
+                    placeholder="Paste your notes, article text, or any content here..."></textarea>
+                <input type="text" class="modal-input" id="text-name-input" placeholder="Source name (optional)"
+                    style="margin-top:10px;">
+                <button class="modal-submit-btn" onclick="submitSource('text')">
+                    <i data-lucide="type" style="width:14px;height:14px;"></i> Add Text
+                </button>
+            </div>
+
+            <div class="modal-status" id="modal-status"></div>
+        </div>
+    </div>
+
+    <!-- ======================== RESULT MODAL ======================== -->
+    <div class="modal-overlay" id="modal-result" style="display:none;">
+        <div class="modal-card modal-card-large">
+            <div class="modal-header">
+                <h2 id="result-modal-title">Result</h2>
+                <button class="modal-close" onclick="closeModal('modal-result')">&times;</button>
+            </div>
+            <div class="modal-body" id="result-modal-body">
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================== LOADING OVERLAY ======================== -->
+    <div class="loading-overlay" id="loading-overlay" style="display:none;">
+        <div class="loading-card">
+            <div class="spinner"></div>
+            <p id="loading-text">Generating with AI...</p>
+        </div>
+    </div>
+
+    <script>
+        // =====================================================================
+        // API Base URL – Flask backend
+        // =====================================================================
+        const API_BASE = 'http://127.0.0.1:5000';
+
+        // =====================================================================
+        // Initialize Lucide
+        // =====================================================================
+        lucide.createIcons();
+
+        // =====================================================================
+        // State
+        // =====================================================================
+        let currentSources = [];
+
+        // =====================================================================
+        // Editor / Chat Tab Switching
+        // =====================================================================
+        function switchEditorTab(tab) {
+            document.querySelectorAll('.editor-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.editor-panel').forEach(p => p.classList.remove('active'));
+            if (tab === 'editor') {
+                document.getElementById('tab-editor-btn').classList.add('active');
+                document.getElementById('panel-editor').classList.add('active');
+            } else {
+                document.getElementById('tab-chat-btn').classList.add('active');
+                document.getElementById('panel-chat').classList.add('active');
+                document.getElementById('chat-input').focus();
+            }
+        }
+
+        // =====================================================================
+        // Modal Helpers
+        // =====================================================================
+        function openAddSourceModal() {
+            document.getElementById('modal-add-source').style.display = 'flex';
+            document.getElementById('modal-status').textContent = '';
+            lucide.createIcons();
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        function showLoading(text) {
+            document.getElementById('loading-text').textContent = text || 'Generating with AI...';
+            document.getElementById('loading-overlay').style.display = 'flex';
+        }
+
+        function hideLoading() {
+            document.getElementById('loading-overlay').style.display = 'none';
+        }
+
+        function showResult(title, htmlContent) {
+            document.getElementById('result-modal-title').textContent = title;
+            document.getElementById('result-modal-body').innerHTML = htmlContent;
+            document.getElementById('modal-result').style.display = 'flex';
+        }
+
+        // =====================================================================
+        // File Drop Zone
+        // =====================================================================
+        const dropZone = document.getElementById('file-drop-zone');
+        const pdfInput = document.getElementById('pdf-input');
+
+        dropZone.addEventListener('click', () => pdfInput.click());
+        dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            if (e.dataTransfer.files.length > 0) {
+                pdfInput.files = e.dataTransfer.files;
+                handleFileSelect(pdfInput);
+            }
+        });
+
+        function handleFileSelect(input) {
+            const name = input.files[0]?.name || '';
+            document.getElementById('selected-file-name').textContent = name ? `Selected: ${name}` : '';
+        }
+
+        // =====================================================================
+        // Source CRUD
+        // =====================================================================
+        async function loadSources() {
+            try {
+                const resp = await fetch(`${API_BASE}/api/sources`);
+                currentSources = await resp.json();
+                renderSources();
+            } catch (e) {
+                console.error('Failed to load sources. Is the Flask server running on port 5000?', e);
+            }
+        }
+
+        function renderSources() {
+            const list = document.getElementById('sources-list');
+            const countEl = document.getElementById('source-count');
+
+            if (currentSources.length === 0) {
+                list.innerHTML = `<div class="empty-state"><p style="color:#9CA3AF;font-size:0.85rem;text-align:center;padding:20px 0;">
+                    No sources yet.<br>Add PDFs, URLs, or text to get started.</p></div>`;
+                countEl.textContent = '';
+                return;
+            }
+
+            countEl.textContent = `${currentSources.length} source${currentSources.length > 1 ? 's' : ''}`;
+            list.innerHTML = '';
+
+            const iconMap = {
+                pdf: { icon: 'file-text', cssClass: 'pdf-icon' },
+                url: { icon: 'globe', cssClass: 'doc-icon' },
+                youtube: { icon: 'youtube', cssClass: 'yt-icon' },
+                text: { icon: 'type', cssClass: 'doc-icon' },
+            };
+
+            currentSources.forEach(src => {
+                const info = iconMap[src.type] || iconMap.text;
+                const item = document.createElement('div');
+                item.className = 'source-item';
+                item.innerHTML = `
+                    <div class="source-icon ${info.cssClass}">
+                        <i data-lucide="${info.icon}"></i>
+                    </div>
+                    <div class="source-details">
+                        <span class="source-name">${escapeHtml(src.name)}</span>
+                        <span class="source-meta">${escapeHtml(src.meta)}</span>
+                    </div>
+                    <button class="delete-source-btn" onclick="deleteSource('${src.id}')" title="Remove source">
+                        <i data-lucide="x" style="width:14px;height:14px;"></i>
+                    </button>
+                `;
+                list.appendChild(item);
+            });
+
+            lucide.createIcons();
+        }
+
+        async function submitSource(type) {
+            const statusEl = document.getElementById('modal-status');
+            statusEl.textContent = '';
+            const formData = new FormData();
+            formData.append('source_type', type);
+
+            try {
+                if (type === 'pdf') {
+                    const file = document.getElementById('pdf-input').files[0];
+                    if (!file) { statusEl.textContent = '⚠️ Please select a PDF file.'; return; }
+                    formData.append('file', file);
+                } else if (type === 'url') {
+                    const url = document.getElementById('url-input').value.trim();
+                    if (!url) { statusEl.textContent = '⚠️ Please enter a URL.'; return; }
+                    formData.append('url', url);
+                } else if (type === 'youtube') {
+                    const url = document.getElementById('youtube-input').value.trim();
+                    if (!url) { statusEl.textContent = '⚠️ Please enter a YouTube URL.'; return; }
+                    formData.append('url', url);
+                } else if (type === 'text') {
+                    const text = document.getElementById('text-input').value.trim();
+                    if (!text) { statusEl.textContent = '⚠️ Please enter some text.'; return; }
+                    formData.append('text', text);
+                    const name = document.getElementById('text-name-input').value.trim();
+                    if (name) formData.append('name', name);
+                }
+
+                statusEl.innerHTML = '<span class="status-loading">⏳ Processing...</span>';
+
+                const resp = await fetch(`${API_BASE}/api/sources`, { method: 'POST', body: formData });
+                const data = await resp.json();
+
+                if (!resp.ok) {
+                    statusEl.textContent = `❌ ${data.error || 'Failed to add source.'}`;
+                    return;
+                }
+
+                statusEl.innerHTML = `<span class="status-success">✅ "${escapeHtml(data.name)}" added successfully!</span>`;
+
+                // Clear inputs
+                document.getElementById('pdf-input').value = '';
+                document.getElementById('selected-file-name').textContent = '';
+                document.getElementById('url-input').value = '';
+                document.getElementById('youtube-input').value = '';
+                document.getElementById('text-input').value = '';
+                document.getElementById('text-name-input').value = '';
+
+                await loadSources();
+                updateEditorPreview();
+
+                setTimeout(() => closeModal('modal-add-source'), 1200);
+
+            } catch (e) {
+                statusEl.textContent = `❌ Error: Could not reach backend. Is Flask running?`;
+            }
+        }
+
+        async function deleteSource(id) {
+            try {
+                await fetch(`${API_BASE}/api/sources/${id}`, { method: 'DELETE' });
+                await loadSources();
+                updateEditorPreview();
+            } catch (e) {
+                console.error('Delete failed:', e);
+            }
+        }
+
+        function updateEditorPreview() {
+            const title = document.getElementById('editor-title');
+            const content = document.getElementById('editor-content');
+            const placeholder = document.getElementById('editor-placeholder');
+
+            if (currentSources.length === 0) {
+                title.textContent = 'Welcome to NoteVista AI';
+                content.innerHTML = `
+                    <p>Start by adding sources from the left panel. Upload PDFs, paste URLs, add YouTube links, or type text directly.</p>
+                    <p>Once you have sources, use the <strong>Studio Panel</strong> on the right to generate presentations, mind maps, and reports.</p>
+                `;
+                placeholder.style.display = 'block';
+                return;
+            }
+
+            placeholder.style.display = 'none';
+            title.textContent = 'Source Overview';
+            let html = `<p><strong>${currentSources.length} source${currentSources.length > 1 ? 's' : ''}</strong> loaded and ready for AI processing.</p>`;
+            currentSources.forEach(src => {
+                html += `
+                    <div class="source-preview-card">
+                        <h4>${escapeHtml(src.name)}</h4>
+                        <p class="preview-meta">${escapeHtml(src.type.toUpperCase())} · ${escapeHtml(src.meta)}</p>
+                        <p class="preview-text">${escapeHtml(src.text_preview)}</p>
+                    </div>
+                `;
+            });
+            content.innerHTML = html;
+        }
+
+        // =====================================================================
+        // Chat with Sources
+        // =====================================================================
+        async function sendChat() {
+            const input = document.getElementById('chat-input');
+            const msg = input.value.trim();
+            if (!msg) return;
+
+            // Add user message
+            appendChatMessage('user', msg);
+            input.value = '';
+            input.style.height = 'auto';
+
+            // Remove welcome message
+            const welcome = document.querySelector('.chat-welcome');
+            if (welcome) welcome.remove();
+
+            // Show typing indicator
+            const typingId = appendChatMessage('assistant', '<div class="typing-indicator"><span></span><span></span><span></span></div>', true);
+
+            try {
+                const resp = await fetch(`${API_BASE}/api/chat`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: msg })
+                });
+                const data = await resp.json();
+
+                // Remove typing indicator
+                document.getElementById(typingId)?.remove();
+
+                if (!resp.ok) {
+                    appendChatMessage('assistant', `<p style="color:#EF4444;">${escapeHtml(data.error)}</p>`, true);
+                    return;
+                }
+
+                appendChatMessage('assistant', data.html, true);
+            } catch (e) {
+                document.getElementById(typingId)?.remove();
+                appendChatMessage('assistant', '<p style="color:#EF4444;">Could not reach the backend. Make sure Flask is running on port 5000.</p>', true);
+            }
+        }
+
+        function appendChatMessage(role, content, isHtml = false) {
+            const container = document.getElementById('chat-messages');
+            const id = 'msg-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+            const div = document.createElement('div');
+            div.className = `chat-msg chat-msg-${role}`;
+            div.id = id;
+
+            const bubble = document.createElement('div');
+            bubble.className = 'chat-bubble';
+            if (isHtml) {
+                bubble.innerHTML = content;
+            } else {
+                bubble.textContent = content;
+            }
+            div.appendChild(bubble);
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+            return id;
+        }
+
+        async function clearChat() {
+            try {
+                await fetch(`${API_BASE}/api/chat/clear`, { method: 'POST' });
+            } catch (e) { }
+            document.getElementById('chat-messages').innerHTML = `
+                <div class="chat-welcome">
+                    <div class="chat-welcome-icon">💬</div>
+                    <h3>Chat with your Sources</h3>
+                    <p>Ask questions about your uploaded documents, links, and notes.</p>
+                </div>
+            `;
+        }
+
+        // Auto-resize chat input
+        document.getElementById('chat-input').addEventListener('input', function () {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+        });
+
+        // =====================================================================
+        // Studio: Generate Slides
+        // =====================================================================
+        async function generateSlides() {
+            if (currentSources.length === 0) { alert('Please add at least one source first.'); return; }
+            showLoading('Generating slide deck with AI...');
+            try {
+                const resp = await fetch(`${API_BASE}/api/studio/slides`, { method: 'POST' });
+                if (!resp.ok) {
+                    const err = await resp.json();
+                    throw new Error(err.error || 'Failed to generate slides.');
+                }
+                const blob = await resp.blob();
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url; a.download = 'NoteVista_Slides.pptx';
+                document.body.appendChild(a); a.click(); a.remove();
+                URL.revokeObjectURL(url);
+                hideLoading();
+                showResult('✅ Slide Deck Generated', `
+                    <div style="text-align:center;padding:40px;">
+                        <div style="font-size:60px;margin-bottom:20px;">📊</div>
+                        <h3>Your slide deck has been downloaded!</h3>
+                        <p style="color:#6B7280;margin-top:10px;">Open the PPTX file in PowerPoint or Google Slides to edit.</p>
+                    </div>
+                `);
+            } catch (e) {
+                hideLoading();
+                alert('Error: ' + e.message);
+            }
+        }
+
+        // =====================================================================
+        // Studio: Generate Mind Map
+        // =====================================================================
+        async function generateMindMap() {
+            if (currentSources.length === 0) { alert('Please add at least one source first.'); return; }
+            showLoading('Creating mind map with AI...');
+            try {
+                const resp = await fetch(`${API_BASE}/api/studio/mindmap`, { method: 'POST' });
+                const data = await resp.json();
+                if (!resp.ok) throw new Error(data.error || 'Failed to generate mind map.');
+                hideLoading();
+                const mapHtml = renderMindMapHTML(data);
+                showResult('🧠 Mind Map', `<div class="mindmap-container">${mapHtml}</div>`);
+            } catch (e) {
+                hideLoading();
+                alert('Error: ' + e.message);
+            }
+        }
+
+        function renderMindMapHTML(node, depth = 0) {
+            const colors = ['#0066FF', '#2ECC71', '#9B59B6', '#E67E22', '#E74C3C', '#1ABC9C'];
+            const color = colors[depth % colors.length];
+            const isRoot = depth === 0;
+            let html = `<div class="mm-node ${isRoot ? 'mm-root' : ''}" style="--node-color: ${color};">`;
+            html += `<div class="mm-label">${escapeHtml(node.label)}</div>`;
+            if (node.children && node.children.length > 0) {
+                html += '<div class="mm-children">';
+                node.children.forEach(child => { html += renderMindMapHTML(child, depth + 1); });
+                html += '</div>';
+            }
+            html += '</div>';
+            return html;
+        }
+
+        // =====================================================================
+        // Studio: Generate Report
+        // =====================================================================
+        async function generateReport() {
+            if (currentSources.length === 0) { alert('Please add at least one source first.'); return; }
+            showLoading('Drafting report with AI...');
+            try {
+                const resp = await fetch(`${API_BASE}/api/studio/report`, { method: 'POST' });
+                const data = await resp.json();
+                if (!resp.ok) throw new Error(data.error || 'Failed to generate report.');
+                hideLoading();
+                showResult('📄 Generated Report', `
+                    <div class="report-container">
+                        <div class="report-actions">
+                            <button class="report-action-btn" onclick="copyReport()">
+                                <i data-lucide="copy" style="width:14px;height:14px;"></i> Copy Markdown
+                            </button>
+                            <button class="report-action-btn" onclick="downloadReport()">
+                                <i data-lucide="download" style="width:14px;height:14px;"></i> Download HTML
+                            </button>
+                        </div>
+                        <div class="report-content" id="report-html-content">${data.html}</div>
+                        <textarea id="report-md-content" style="display:none;">${escapeHtml(data.markdown)}</textarea>
+                    </div>
+                `);
+                lucide.createIcons();
+            } catch (e) {
+                hideLoading();
+                alert('Error: ' + e.message);
+            }
+        }
+
+        function copyReport() {
+            const md = document.getElementById('report-md-content').value;
+            navigator.clipboard.writeText(md).then(() => alert('Markdown copied to clipboard!'));
+        }
+
+        function downloadReport() {
+            const html = document.getElementById('report-html-content').innerHTML;
+            const fullHtml = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>NoteVista Report</title>
+                <style>body{font-family:'Inter',sans-serif;max-width:800px;margin:40px auto;padding:20px;line-height:1.8;color:#111827;}
+                h1{font-size:2rem;border-bottom:2px solid #0066FF;padding-bottom:10px;}
+                h2{font-size:1.5rem;color:#374151;margin-top:30px;}
+                ul{margin:10px 0 20px 20px;} li{margin-bottom:6px;}</style></head>
+                <body>${html}</body></html>`;
+            const blob = new Blob([fullHtml], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = 'NoteVista_Report.html'; a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // =====================================================================
+        // Utilities
+        // =====================================================================
+        function escapeHtml(str) {
+            if (!str) return '';
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // =====================================================================
+        // Init
+        // =====================================================================
+        loadSources();
+    </script>
+</body>
+
+</html>
